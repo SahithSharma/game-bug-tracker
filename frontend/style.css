@@ -1,0 +1,673 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --sidebar: #101a2d;
+    --panel: #131f33;
+    --panel-light: #192840;
+    --border: #263650;
+    --text: #edf3ff;
+    --muted: #91a1bb;
+    --accent: #7c6cff;
+    --accent-hover: #9588ff;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* =================================
+   2. MAIN APPLICATION LAYOUT
+================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    background: #292451;
+    border: 1px solid #5044a8;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.brand span {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.sidebar-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #70819c;
+    margin-bottom: 16px;
+    padding-left: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-link span {
+    font-size: 19px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #29264d;
+    color: #b8b0ff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.system-status {
+    background: #17263a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.system-status strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.system-status small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #35d49a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #35d49a;
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   4. MAIN CONTENT
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #9287ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 9px;
+}
+
+.top-header h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.header-description,
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.header-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #172a32;
+    border: 1px solid #245342;
+    color: #6ee7b7;
+    padding: 11px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+
+/* =================================
+   5. DASHBOARD STATISTICS
+================================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #655bd0;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.total-card .card-icon {
+    background: #29264d;
+    color: #a99fff;
+}
+
+.open-card .card-icon {
+    background: #493323;
+    color: #ffb86b;
+}
+
+.progress-card .card-icon {
+    background: #1d3a50;
+    color: #69c9ff;
+}
+
+.fixed-card .card-icon {
+    background: #174438;
+    color: #62e5ac;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =================================
+   6. COMMON PANELS
+================================= */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 27px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.heading-icon {
+    width: 40px;
+    height: 40px;
+    background: #29264d;
+    color: #b8b0ff;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+
+/* =================================
+   7. BUG REPORT FORM
+================================= */
+
+#bugForm {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 12px;
+    color: #c4d0e2;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.filter-bar input,
+.filter-bar select {
+    width: 100%;
+    background: #0d1728;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 14px;
+    outline: none;
+    font-size: 12px;
+    transition: border-color 0.2s ease;
+}
+
+input::placeholder {
+    color: #71819a;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.filter-bar input:focus,
+.filter-bar select:focus {
+    border-color: var(--accent);
+}
+
+.submit-button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.submit-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   8. SEARCH AND FILTER
+================================= */
+
+.filter-bar {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0d1728;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding-left: 13px;
+}
+
+.search-box span {
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+}
+
+.search-box input:focus {
+    border: none;
+}
+
+.filter-bar select {
+    width: 180px;
+}
+
+
+/* =================================
+   9. BUG TABLE
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    color: #8495b0;
+    background: #101b2d;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-align: left;
+    padding: 16px;
+}
+
+td {
+    padding: 17px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #dce5f3;
+    font-size: 12px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #192840;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =================================
+   10. JAVASCRIPT-GENERATED CONTROLS
+================================= */
+
+td select {
+    background: #0d1728;
+    color: #dce5f3;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+td button {
+    background: #47232f;
+    color: #ff8da1;
+    border: 1px solid #693344;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+td button:hover {
+    background: #693344;
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #71819a;
+    font-size: 11px;
+    padding: 5px 3px 15px;
+}
+
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    #bugForm {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .submit-button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 22px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        flex: 1;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 25px 16px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    #bugForm {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-button {
+        grid-column: auto;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .filter-bar select {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   13. PRIORITY BADGES
+================================= */
+
+.priority-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.priority-high {
+    background: #492432;
+    color: #ff829b;
+    border: 1px solid #77354a;
+}
+
+.priority-medium {
+    background: #493622;
+    color: #ffc477;
+    border: 1px solid #79542d;
+}
+
+.priority-low {
+    background: #174334;
+    color: #65e5ad;
+    border: 1px solid #28664d;
+}
+
+
+/* =================================
+   14. COLORED STATUS DROPDOWNS
+================================= */
+
+.status-select {
+    font-weight: 600;
+}
+
+.status-open {
+    background: #492432;
+    color: #ff829b;
+    border-color: #77354a;
+}
+
+.status-in-progress {
+    background: #1d3a50;
+    color: #69c9ff;
+    border-color: #315c79;
+}
+
+.status-fixed {
+    background: #174334;
+    color: #65e5ad;
+    border-color: #28664d;
+}

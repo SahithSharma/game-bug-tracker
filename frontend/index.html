@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Bug Tracker | Command Center</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🎮</div>
+                <div>
+                    <h2>BugTracker</h2>
+                    <span>GAME DEVELOPMENT</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#reportBug" class="nav-link">
+                    <span>＋</span> Report a Bug
+                </a>
+
+                <a href="#bugList" class="nav-link">
+                    <span>☷</span> Bug Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>System Online</strong>
+                        <small>Bug tracking active</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+                <div>
+                    <p class="eyebrow">GAME DEVELOPMENT / OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="header-description">
+                        Monitor, track and manage your game issues.
+                    </p>
+                </div>
+
+                <div class="header-badge">
+                    <span class="status-dot"></span>
+                    Live Dashboard
+                </div>
+            </header>
+
+
+            <!-- Dashboard Statistics -->
+            <section class="dashboard" id="dashboard">
+
+                <div class="card total-card">
+                    <div class="card-top">
+                        <span>Total Bugs</span>
+                        <span class="card-icon">▦</span>
+                    </div>
+                    <h2 id="totalBugs">0</h2>
+                    <p>All reported issues</p>
+                </div>
+
+                <div class="card open-card">
+                    <div class="card-top">
+                        <span>Open Bugs</span>
+                        <span class="card-icon">◉</span>
+                    </div>
+                    <h2 id="openBugs">0</h2>
+                    <p>Waiting for attention</p>
+                </div>
+
+                <div class="card progress-card">
+                    <div class="card-top">
+                        <span>In Progress</span>
+                        <span class="card-icon">◷</span>
+                    </div>
+                    <h2 id="progressBugs">0</h2>
+                    <p>Currently being worked on</p>
+                </div>
+
+                <div class="card fixed-card">
+                    <div class="card-top">
+                        <span>Fixed Bugs</span>
+                        <span class="card-icon">✓</span>
+                    </div>
+                    <h2 id="fixedBugs">0</h2>
+                    <p>Successfully resolved</p>
+                </div>
+
+            </section>
+
+
+            <!-- Report New Bug -->
+            <section class="form-section panel" id="reportBug">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ISSUE MANAGEMENT</p>
+                        <h2>Report a New Bug</h2>
+                        <p class="section-description">
+                            Found an issue? Add it to the tracking system.
+                        </p>
+                    </div>
+
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form id="bugForm">
+
+                    <div class="form-group">
+                        <label for="bugTitle">Bug Title</label>
+
+                        <input
+                            type="text"
+                            id="bugTitle"
+                            placeholder="e.g. Player movement stops unexpectedly"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bugPriority">Priority Level</label>
+
+                        <select id="bugPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <span>＋</span> Submit Bug Report
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Reported Bugs -->
+            <section class="bug-section panel" id="bugList">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TRACKING CENTER</p>
+                        <h2>Reported Bugs</h2>
+                        <p class="section-description">
+                            Review and manage all reported game issues.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search bugs by title..."
+                        >
+                    </div>
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Bugs Table -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BUG TITLE</th>
+                                <th>PRIORITY</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bugTableBody">
+                            <!-- Bug records are added using JavaScript -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <span>Game Bug Tracker</span>
+                <span>Built for better game quality.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
