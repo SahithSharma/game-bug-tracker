@@ -51,7 +51,7 @@ game-bug-tracker/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/SahithSharma/game-bug-tracker.git
 cd game-bug-tracker
 ```
 
@@ -94,4 +94,6 @@ This project demonstrates practical experience with frontend and backend develop
 
 ## Author
 
-Add your name and GitHub profile here.
+**Sahith Sharma**
+
+GitHub: https://github.com/SahithSharma
